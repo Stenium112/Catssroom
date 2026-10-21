@@ -1,0 +1,248 @@
+[gd_scene format=3 uid="uid://bjdfxlt3jv8e"]
+
+[ext_resource type="Script" uid="uid://8okk8n6k546g" path="res://widget/property_inspector/exports.gd" id="1_acv43"]
+[ext_resource type="PackedScene" uid="uid://cj0dc13t2b4t5" path="res://components/widget.tscn" id="1_chrxa"]
+[ext_resource type="Script" uid="uid://ch4vfv3mk2ar4" path="res://widget/property_inspector.gd" id="2_ey6ql"]
+[ext_resource type="Texture2D" uid="uid://uogu745oiji1" path="res://assets/images/play.svg" id="3_acv43"]
+[ext_resource type="Script" uid="uid://cl8m3ftyktp6t" path="res://widget/property_inspector/text_editor.gd" id="3_ey6ql"]
+[ext_resource type="Texture2D" uid="uid://dt6qd21k4ol1v" path="res://assets/images/pause.svg" id="4_q2smb"]
+[ext_resource type="Texture2D" uid="uid://bvm1jjwo3smm8" path="res://assets/images/reset.svg" id="5_r4qw6"]
+[ext_resource type="Theme" uid="uid://w8bybooxrfq2" path="res://assets/themes/style.tres" id="6_lw0p4"]
+[ext_resource type="Texture2D" uid="uid://mrd8pe6awd3k" path="res://assets/images/icon.svg" id="9_q2smb"]
+
+[node name="PropertyInspector" type="Control" unique_id=538369617]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_acv43")
+
+[node name="Widget" parent="." unique_id=183197208 node_paths=PackedStringArray("widget", "container") instance=ExtResource("1_chrxa")]
+position = Vector2i(0, 0)
+size = Vector2i(500, 1000)
+widget = NodePath("PropertyInspector")
+widget_name = "Property Inspector"
+container = NodePath("PropertyInspector/MarginContainer")
+is_inspector = true
+
+[node name="PropertyInspector" type="Panel" parent="Widget" unique_id=1849120485]
+offset_right = 1116.0
+offset_bottom = 924.0
+scale = Vector2(0.5, 0.5)
+script = ExtResource("2_ey6ql")
+
+[node name="MarginContainer" type="MarginContainer" parent="Widget/PropertyInspector" unique_id=908117344]
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+theme = ExtResource("6_lw0p4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Widget/PropertyInspector/MarginContainer" unique_id=1750431678]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer" unique_id=2140108464]
+layout_mode = 2
+theme = ExtResource("6_lw0p4")
+text = "Property Inspector"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer" unique_id=1870593141]
+layout_mode = 2
+theme = ExtResource("6_lw0p4")
+
+[node name="Color" type="HBoxContainer" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer" unique_id=1940742476]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Color" unique_id=796074027]
+layout_mode = 2
+theme = ExtResource("6_lw0p4")
+text = "Color : "
+
+[node name="ColorPickerButton" type="ColorPickerButton" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Color" unique_id=1184076008]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+
+[node name="Corner" type="HBoxContainer" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer" unique_id=1286728904]
+layout_mode = 2
+theme = ExtResource("6_lw0p4")
+
+[node name="Label" type="Label" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Corner" unique_id=1179682805]
+layout_mode = 2
+text = "Corner : "
+
+[node name="SpinBox" type="SpinBox" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Corner" unique_id=887958994]
+layout_mode = 2
+
+[node name="TextEditor" type="VBoxContainer" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer" unique_id=625877452]
+visible = false
+layout_mode = 2
+theme = ExtResource("6_lw0p4")
+script = ExtResource("3_ey6ql")
+
+[node name="HSeparator" type="HSeparator" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/TextEditor" unique_id=1293170972]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/TextEditor" unique_id=453271117]
+layout_mode = 2
+text = "Text Editor"
+horizontal_alignment = 1
+
+[node name="TextProperties" type="HBoxContainer" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/TextEditor" unique_id=657146252]
+layout_mode = 2
+
+[node name="Bold" type="Button" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/TextEditor/TextProperties" unique_id=1987825946]
+layout_mode = 2
+text = "Bold"
+
+[node name="Italics" type="Button" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/TextEditor/TextProperties" unique_id=246222134]
+layout_mode = 2
+text = "Italics"
+
+[node name="Underline" type="Button" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/TextEditor/TextProperties" unique_id=717604927]
+layout_mode = 2
+text = "Underline"
+
+[node name="Size" type="SpinBox" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/TextEditor/TextProperties" unique_id=292849516]
+layout_mode = 2
+min_value = 1.0
+max_value = 650.0
+value = 64.0
+suffix = "Px"
+
+[node name="TextEdit" type="TextEdit" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/TextEditor" unique_id=1659093160]
+layout_mode = 2
+placeholder_text = "Enter text here..."
+scroll_fit_content_height = true
+scroll_fit_content_width = true
+
+[node name="Stopwatch" type="VBoxContainer" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer" unique_id=1554859678]
+visible = false
+layout_mode = 2
+theme = ExtResource("6_lw0p4")
+
+[node name="HSeparator" type="HSeparator" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch" unique_id=573975482]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch" unique_id=1467134408]
+layout_mode = 2
+text = "Stopwatch"
+horizontal_alignment = 1
+
+[node name="HideButtons" type="HBoxContainer" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch" unique_id=1242394780]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch/HideButtons" unique_id=2059441893]
+layout_mode = 2
+text = "Hide Buttons : "
+
+[node name="CheckButton" type="CheckButton" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch/HideButtons" unique_id=24950075]
+layout_mode = 2
+
+[node name="StopAt" type="HBoxContainer" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch" unique_id=527804993]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch/StopAt" unique_id=1906055081]
+layout_mode = 2
+text = "Stop At : "
+
+[node name="Hour" type="SpinBox" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch/StopAt" unique_id=220570444]
+layout_mode = 2
+
+[node name="Minu" type="SpinBox" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch/StopAt" unique_id=1109328124]
+layout_mode = 2
+
+[node name="Sec" type="SpinBox" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch/StopAt" unique_id=244672500]
+layout_mode = 2
+
+[node name="Status" type="CenterContainer" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch" unique_id=146928934]
+layout_mode = 2
+
+[node name="Status" type="HBoxContainer" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch/Status" unique_id=405094424]
+layout_mode = 2
+
+[node name="Start" type="Button" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch/Status/Status" unique_id=1642411569]
+layout_mode = 2
+icon = ExtResource("3_acv43")
+
+[node name="Pause" type="Button" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch/Status/Status" unique_id=512106799]
+layout_mode = 2
+icon = ExtResource("4_q2smb")
+
+[node name="Reset" type="Button" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch/Status/Status" unique_id=714369461]
+layout_mode = 2
+icon = ExtResource("5_r4qw6")
+
+[node name="Picture" type="VBoxContainer" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer" unique_id=443053363]
+layout_mode = 2
+
+[node name="HSeparator3" type="HSeparator" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Picture" unique_id=1061542041]
+layout_mode = 2
+theme = ExtResource("6_lw0p4")
+
+[node name="Label" type="Label" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Picture" unique_id=161799825]
+layout_mode = 2
+text = "Picture"
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Picture" unique_id=1093196368]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Picture/CenterContainer" unique_id=428292041]
+custom_maximum_size = Vector2(300, 300)
+layout_mode = 2
+texture_normal = ExtResource("9_q2smb")
+stretch_mode = 5
+
+[node name="Size" type="SpinBox" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Picture" unique_id=1024334168]
+layout_mode = 2
+min_value = 1.0
+value = 100.0
+allow_greater = true
+suffix = "%"
+
+[node name="HSeparator2" type="HSeparator" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer" unique_id=117882321]
+layout_mode = 2
+theme = ExtResource("6_lw0p4")
+
+[node name="Config" type="CenterContainer" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer" unique_id=1992621945]
+layout_mode = 2
+theme = ExtResource("6_lw0p4")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Config" unique_id=1590732281]
+layout_mode = 2
+theme = ExtResource("6_lw0p4")
+theme_override_constants/separation = 30
+
+[node name="Load" type="Button" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Config/HBoxContainer" unique_id=359628092]
+layout_mode = 2
+text = "Load"
+
+[node name="Reset" type="Button" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Config/HBoxContainer" unique_id=61502648]
+layout_mode = 2
+text = "Reset"
+
+[node name="Save" type="Button" parent="Widget/PropertyInspector/MarginContainer/VBoxContainer/Config/HBoxContainer" unique_id=879296730]
+layout_mode = 2
+text = "Save"
+
+[connection signal="color_changed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/Color/ColorPickerButton" to="Widget/PropertyInspector" method="_on_bg_color_picker_button_color_changed"]
+[connection signal="value_changed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/Corner/SpinBox" to="Widget/PropertyInspector" method="_on_spin_box_corner_value_changed"]
+[connection signal="pressed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/TextEditor/TextProperties/Bold" to="Widget/PropertyInspector/MarginContainer/VBoxContainer/TextEditor" method="_on_bold_pressed"]
+[connection signal="pressed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/TextEditor/TextProperties/Italics" to="Widget/PropertyInspector/MarginContainer/VBoxContainer/TextEditor" method="_on_italics_pressed"]
+[connection signal="pressed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/TextEditor/TextProperties/Underline" to="Widget/PropertyInspector/MarginContainer/VBoxContainer/TextEditor" method="_on_underline_pressed"]
+[connection signal="value_changed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/TextEditor/TextProperties/Size" to="Widget/PropertyInspector/MarginContainer/VBoxContainer/TextEditor" method="_on_size_value_changed"]
+[connection signal="text_changed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/TextEditor/TextEdit" to="Widget/PropertyInspector" method="_on_text_edit_text_changed"]
+[connection signal="pressed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch/HideButtons/CheckButton" to="Widget/PropertyInspector" method="_on_hide_check_button_pressed"]
+[connection signal="value_changed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch/StopAt/Hour" to="Widget/PropertyInspector" method="_on_stop_at_value_changed"]
+[connection signal="value_changed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch/StopAt/Minu" to="Widget/PropertyInspector" method="_on_stop_at_value_changed"]
+[connection signal="value_changed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch/StopAt/Sec" to="Widget/PropertyInspector" method="_on_stop_at_value_changed"]
+[connection signal="pressed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch/Status/Status/Start" to="Widget/PropertyInspector" method="_on_start_stopwatch_pressed"]
+[connection signal="pressed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch/Status/Status/Pause" to="Widget/PropertyInspector" method="_on_pause_stopwatch_pressed"]
+[connection signal="pressed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/Stopwatch/Status/Status/Reset" to="Widget/PropertyInspector" method="_on_reset_stopwatch_pressed"]
+[connection signal="pressed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/Picture/CenterContainer/TextureButton" to="Widget/PropertyInspector" method="_on_texture_button_pressed"]
+[connection signal="value_changed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/Picture/Size" to="Widget/PropertyInspector" method="_on_size_value_changed"]
+[connection signal="pressed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/Config/HBoxContainer/Load" to="Widget/PropertyInspector" method="_on_load_pressed"]
+[connection signal="pressed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/Config/HBoxContainer/Reset" to="Widget/PropertyInspector" method="_on_reset_pressed"]
+[connection signal="pressed" from="Widget/PropertyInspector/MarginContainer/VBoxContainer/Config/HBoxContainer/Save" to="Widget/PropertyInspector" method="_on_save_pressed"]

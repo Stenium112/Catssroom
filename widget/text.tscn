@@ -1,53 +1,44 @@
 [gd_scene format=3 uid="uid://ba7jnuyeah17y"]
 
+[ext_resource type="PackedScene" uid="uid://cj0dc13t2b4t5" path="res://components/widget.tscn" id="1_b2iu0"]
 [ext_resource type="Script" uid="uid://b2dw282po2vgx" path="res://widget/text.gd" id="1_f8xv0"]
 [ext_resource type="Theme" uid="uid://w8bybooxrfq2" path="res://assets/themes/style.tres" id="1_tkfl6"]
+[ext_resource type="PackedScene" uid="uid://bjdfxlt3jv8e" path="res://widget/property_inspector.tscn" id="2_n26qc"]
 
-[node name="Text" type="Window" unique_id=999098726]
-transparent_bg = true
-oversampling_override = 1.0
-title = "Text"
-initial_position = 4
-unresizable = true
-borderless = true
-always_on_top = true
-transparent = true
+[node name="Text" type="Control" unique_id=1954015052]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="Panel" type="Panel" parent="." unique_id=790751693]
-offset_right = 633.0
-offset_bottom = 100.0
+[node name="Widget" parent="." unique_id=183197208 node_paths=PackedStringArray("widget", "container", "property_inspector") instance=ExtResource("1_b2iu0")]
+widget = NodePath("Text")
+widget_name = "Text"
+container = NodePath("Text/MarginContainer")
+property_inspector = NodePath("PropertyInspector")
+
+[node name="PropertyInspector" parent="Widget" unique_id=538369617 node_paths=PackedStringArray("widget") instance=ExtResource("2_n26qc")]
+widget = NodePath("../Text")
+is_text = true
+
+[node name="Text" type="Panel" parent="Widget" unique_id=790751693]
 scale = Vector2(0.5, 0.5)
+mouse_filter = 1
 theme = ExtResource("1_tkfl6")
 script = ExtResource("1_f8xv0")
 
-[node name="Close" type="Button" parent="Panel" unique_id=1437963892]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -50.0
-offset_top = -49.0
-offset_bottom = 49.0
-grow_horizontal = 0
-grow_vertical = 2
-mouse_filter = 1
-mouse_default_cursor_shape = 2
-theme = ExtResource("1_tkfl6")
-text = "X"
-flat = true
-
-[node name="TextEdit" type="TextEdit" parent="Panel" unique_id=1906023363]
+[node name="MarginContainer" type="MarginContainer" parent="Widget/Text" unique_id=1382892040]
 layout_mode = 0
-offset_right = 202.0
-offset_bottom = 100.0
-mouse_filter = 1
-theme = ExtResource("1_tkfl6")
-placeholder_text = "TEXT_BTN"
-scroll_fit_content_height = true
-scroll_fit_content_width = true
+offset_right = 20.0
+offset_bottom = 20.0
 
-[connection signal="mouse_entered" from="Panel" to="Panel" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Panel" to="Panel" method="_on_mouse_exited"]
-[connection signal="button_down" from="Panel/Close" to="Panel" method="_on_button_button_down"]
+[node name="RichTextLabel" type="RichTextLabel" parent="Widget/Text/MarginContainer" unique_id=1735284457]
+layout_mode = 2
+theme = ExtResource("1_tkfl6")
+bbcode_enabled = true
+text = "Right Click"
+fit_content = true
+autowrap_mode = 0
+
+[connection signal="mouse_entered" from="Widget/Text" to="Widget/Text" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Widget/Text" to="Widget/Text" method="_on_mouse_exited"]

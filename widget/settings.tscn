@@ -1,48 +1,71 @@
 [gd_scene format=3 uid="uid://5qgxigt8q357"]
 
+[ext_resource type="PackedScene" uid="uid://cj0dc13t2b4t5" path="res://components/widget.tscn" id="1_bwdp6"]
 [ext_resource type="Theme" uid="uid://w8bybooxrfq2" path="res://assets/themes/style.tres" id="1_yyx1x"]
 [ext_resource type="Script" uid="uid://7kys11xfa356" path="res://widget/settings.gd" id="2_xsfql"]
-[ext_resource type="Script" uid="uid://bmv1shu00w7ee" path="res://widget/settings/vbox.gd" id="3_xsfql"]
+[ext_resource type="Script" uid="uid://3nws2t7fs8c3" path="res://widget/settings/config.gd" id="4_60ey5"]
+[ext_resource type="Script" uid="uid://dbh573bsdx6qb" path="res://widget/settings/update.gd" id="4_j71q5"]
 
 [sub_resource type="Theme" id="Theme_xsfql"]
 
-[node name="Settings" type="Window" unique_id=959241853]
-transparent_bg = true
-oversampling_override = 1.0
-title = "Settings"
-initial_position = 4
-size = Vector2i(250, 250)
-unresizable = true
-borderless = true
-always_on_top = true
-transparent = true
+[node name="Settings" type="Control" unique_id=426868466]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="Settings" type="Panel" parent="." unique_id=1200577794]
+[node name="Widget" parent="." unique_id=183197208 node_paths=PackedStringArray("widget", "container") instance=ExtResource("1_bwdp6")]
+position = Vector2i(0, 0)
+size = Vector2i(300, 300)
+widget = NodePath("Settings")
+widget_name = "Settings"
+container = NodePath("Settings/MarginContainer")
+
+[node name="Settings" type="Panel" parent="Widget" unique_id=1200577794]
 offset_right = 500.0
 offset_bottom = 500.0
 scale = Vector2(0.5, 0.5)
+mouse_filter = 1
 theme = ExtResource("1_yyx1x")
 script = ExtResource("2_xsfql")
 
-[node name="Settings" type="VBoxContainer" parent="Settings" unique_id=144634670]
+[node name="MarginContainer" type="MarginContainer" parent="Widget/Settings" unique_id=1101185362]
 layout_mode = 0
-offset_left = 20.0
-offset_top = 100.0
-offset_right = 996.0
-offset_bottom = 145.0
-theme_override_constants/separation = 40
-script = ExtResource("3_xsfql")
+offset_right = 523.0
+offset_bottom = 461.0
+theme = ExtResource("1_yyx1x")
 
-[node name="Language" type="Control" parent="Settings/Settings" unique_id=1765204989]
-custom_minimum_size = Vector2(0, 55)
+[node name="Settings" type="VBoxContainer" parent="Widget/Settings/MarginContainer" unique_id=144634670]
+layout_mode = 2
+theme = ExtResource("1_yyx1x")
+theme_override_constants/separation = 40
+
+[node name="SettingsLabel" type="Label" parent="Widget/Settings/MarginContainer/Settings" unique_id=1342462339]
 layout_mode = 2
 mouse_filter = 1
+theme = ExtResource("1_yyx1x")
+theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+theme_override_font_sizes/font_size = 64
+text = "SETTINGS_TXT"
+horizontal_alignment = 1
 
-[node name="Language" type="OptionButton" parent="Settings/Settings/Language" unique_id=573838669]
-layout_mode = 0
-offset_left = 170.0
-offset_right = 334.0
-offset_bottom = 55.0
+[node name="HSeparator" type="HSeparator" parent="Widget/Settings/MarginContainer/Settings" unique_id=1337022410]
+layout_mode = 2
+
+[node name="Misc" type="VBoxContainer" parent="Widget/Settings/MarginContainer/Settings" unique_id=189097711]
+layout_mode = 2
+theme = ExtResource("1_yyx1x")
+
+[node name="Language" type="HBoxContainer" parent="Widget/Settings/MarginContainer/Settings/Misc" unique_id=554589440]
+layout_mode = 2
+theme = ExtResource("1_yyx1x")
+
+[node name="Label" type="Label" parent="Widget/Settings/MarginContainer/Settings/Misc/Language" unique_id=175031541]
+layout_mode = 2
+text = "LANG_TXT"
+
+[node name="Language" type="OptionButton" parent="Widget/Settings/MarginContainer/Settings/Misc/Language" unique_id=573838669]
+layout_mode = 2
 mouse_filter = 1
 theme = ExtResource("1_yyx1x")
 theme_override_font_sizes/font_size = 32
@@ -54,36 +77,12 @@ popup/item_0/id = 0
 popup/item_1/text = "FRENCH_TXT"
 popup/item_1/id = 1
 
-[node name="Language Text" type="RichTextLabel" parent="Settings/Settings/Language" unique_id=310146413]
-layout_mode = 0
-offset_top = 5.0
-offset_right = 165.0
-offset_bottom = 50.0
-mouse_filter = 1
-theme = ExtResource("1_yyx1x")
-theme_override_colors/default_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
-theme_override_font_sizes/normal_font_size = 32
-theme_override_font_sizes/bold_font_size = 32
-theme_override_font_sizes/bold_italics_font_size = 32
-theme_override_font_sizes/italics_font_size = 32
-theme_override_font_sizes/mono_font_size = 32
-bbcode_enabled = true
-text = "LANG_BTN"
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
-
-[node name="FPS" type="Control" parent="Settings/Settings" unique_id=1028972653]
-custom_minimum_size = Vector2(0, 53)
+[node name="FPS" type="HBoxContainer" parent="Widget/Settings/MarginContainer/Settings/Misc" unique_id=1585884460]
 layout_mode = 2
-mouse_filter = 1
-mouse_force_pass_scroll_events = false
+theme = ExtResource("1_yyx1x")
 
-[node name="FPS Text" type="RichTextLabel" parent="Settings/Settings/FPS" unique_id=1346308936]
-layout_mode = 0
-offset_top = 4.0
-offset_right = 94.0
-offset_bottom = 49.0
+[node name="FPSText" type="RichTextLabel" parent="Widget/Settings/MarginContainer/Settings/Misc/FPS" unique_id=1346308936]
+layout_mode = 2
 mouse_filter = 1
 theme = SubResource("Theme_xsfql")
 theme_override_colors/default_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
@@ -97,11 +96,8 @@ text = "FPS_TXT"
 scroll_active = false
 autowrap_mode = 0
 
-[node name="FPS Select" type="SpinBox" parent="Settings/Settings/FPS" unique_id=2005597761]
-layout_mode = 0
-offset_left = 94.0
-offset_right = 240.0
-offset_bottom = 53.0
+[node name="FPSSelect" type="SpinBox" parent="Widget/Settings/MarginContainer/Settings/Misc/FPS" unique_id=2005597761]
+layout_mode = 2
 mouse_filter = 1
 theme = ExtResource("1_yyx1x")
 min_value = 1.0
@@ -111,83 +107,57 @@ rounded = true
 allow_greater = true
 suffix = "FPS"
 
-[node name="Apply" type="Button" parent="Settings/Settings" unique_id=1872398461]
+[node name="HSeparator2" type="HSeparator" parent="Widget/Settings/MarginContainer/Settings" unique_id=1428427811]
+layout_mode = 2
+
+[node name="Update" type="HBoxContainer" parent="Widget/Settings/MarginContainer/Settings" unique_id=1256721034]
+layout_mode = 2
+theme = ExtResource("1_yyx1x")
+script = ExtResource("4_j71q5")
+
+[node name="Label" type="Label" parent="Widget/Settings/MarginContainer/Settings/Update" unique_id=67092615]
 layout_mode = 2
 mouse_filter = 1
 theme = ExtResource("1_yyx1x")
-theme_override_font_sizes/font_size = 32
-text = "APLY_A_SAVE"
 
-[node name="Additional Info" type="RichTextLabel" parent="Settings/Settings" unique_id=1872754380]
+[node name="Label2" type="Label" parent="Widget/Settings/MarginContainer/Settings/Update" unique_id=162576945]
 layout_mode = 2
 mouse_filter = 1
 theme = ExtResource("1_yyx1x")
-theme_override_colors/default_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
-theme_override_font_sizes/normal_font_size = 32
-theme_override_font_sizes/bold_font_size = 32
-theme_override_font_sizes/bold_italics_font_size = 32
-theme_override_font_sizes/italics_font_size = 32
-theme_override_font_sizes/mono_font_size = 32
-bbcode_enabled = true
-text = "ADD_INFO_TXT"
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
-drag_and_drop_selection_enabled = false
 
-[node name="Version" type="RichTextLabel" parent="Settings/Settings" unique_id=1661145582]
+[node name="Button" type="Button" parent="Widget/Settings/MarginContainer/Settings/Update" unique_id=233546421]
+visible = false
 layout_mode = 2
 mouse_filter = 1
 theme = ExtResource("1_yyx1x")
-theme_override_colors/default_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
-theme_override_font_sizes/normal_font_size = 32
-theme_override_font_sizes/bold_font_size = 32
-theme_override_font_sizes/bold_italics_font_size = 32
-theme_override_font_sizes/italics_font_size = 32
-theme_override_font_sizes/mono_font_size = 32
-bbcode_enabled = true
-text = "VERSION_TXT"
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
-drag_and_drop_selection_enabled = false
 
-[node name="HTTPRequest" type="HTTPRequest" parent="Settings/Settings/Version" unique_id=1875963820]
-timeout = 1.0
+[node name="HTTPRequest" type="HTTPRequest" parent="Widget/Settings/MarginContainer/Settings/Update" unique_id=412956729]
 
-[node name="SettingsLabel" type="Label" parent="Settings" unique_id=1342462339]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -124.0
-offset_right = 124.0
-offset_bottom = 88.0
-grow_horizontal = 2
-mouse_filter = 1
+[node name="HSeparator3" type="HSeparator" parent="Widget/Settings/MarginContainer/Settings" unique_id=554166832]
+layout_mode = 2
+
+[node name="Config" type="HBoxContainer" parent="Widget/Settings/MarginContainer/Settings" unique_id=100195845]
+layout_mode = 2
 theme = ExtResource("1_yyx1x")
-theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
-theme_override_font_sizes/font_size = 64
-text = "SETTINGS_TXT"
+script = ExtResource("4_60ey5")
 
-[node name="Close" type="Button" parent="Settings" unique_id=1753492781]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.95
-anchor_right = 0.95
-offset_left = -50.0
-offset_bottom = 98.0
-grow_horizontal = 0
-mouse_filter = 1
-mouse_default_cursor_shape = 2
-theme = ExtResource("1_yyx1x")
-text = "X"
-flat = true
+[node name="Load" type="Button" parent="Widget/Settings/MarginContainer/Settings/Config" unique_id=1699805547]
+layout_mode = 2
+text = "Load"
 
-[connection signal="mouse_entered" from="Settings" to="Settings" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Settings" to="Settings" method="_on_mouse_exited"]
-[connection signal="button_down" from="Settings/Settings/Language/Language" to="Settings" method="_on_language_button_down"]
-[connection signal="button_down" from="Settings/Settings/Apply" to="Settings" method="_on_apply_button_down"]
-[connection signal="meta_clicked" from="Settings/Settings/Version" to="Settings" method="_on_version_meta_clicked"]
-[connection signal="request_completed" from="Settings/Settings/Version/HTTPRequest" to="Settings" method="_on_http_request_request_completed"]
-[connection signal="button_down" from="Settings/Close" to="Settings" method="_on_close_button_down"]
+[node name="Reset" type="Button" parent="Widget/Settings/MarginContainer/Settings/Config" unique_id=2032062610]
+layout_mode = 2
+text = "Reset"
+
+[node name="Save" type="Button" parent="Widget/Settings/MarginContainer/Settings/Config" unique_id=28586017]
+layout_mode = 2
+text = "Save"
+
+[connection signal="mouse_entered" from="Widget/Settings" to="Widget/Settings" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Widget/Settings" to="Widget/Settings" method="_on_mouse_exited"]
+[connection signal="button_down" from="Widget/Settings/MarginContainer/Settings/Misc/Language/Language" to="Widget/Settings" method="_on_language_button_down"]
+[connection signal="pressed" from="Widget/Settings/MarginContainer/Settings/Update/Button" to="Widget/Settings/MarginContainer/Settings/Update" method="_on_button_pressed"]
+[connection signal="request_completed" from="Widget/Settings/MarginContainer/Settings/Update/HTTPRequest" to="Widget/Settings/MarginContainer/Settings/Update" method="_on_http_request_request_completed"]
+[connection signal="pressed" from="Widget/Settings/MarginContainer/Settings/Config/Load" to="Widget/Settings/MarginContainer/Settings/Config" method="_on_load_pressed"]
+[connection signal="pressed" from="Widget/Settings/MarginContainer/Settings/Config/Reset" to="Widget/Settings/MarginContainer/Settings/Config" method="_on_reset_pressed"]
+[connection signal="pressed" from="Widget/Settings/MarginContainer/Settings/Config/Save" to="Widget/Settings/MarginContainer/Settings/Config" method="_on_save_pressed"]

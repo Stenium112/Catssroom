@@ -1,85 +1,73 @@
-extends Panel
-
-@onready var panel: Panel = $"."
-@onready var window: Window = $".."
-@onready var label: Label = $Label
-@onready var _1s: Timer = $"1s"
-@onready var start: Button = $Start
-@onready var pause: Button = $Buttons/Pause
-@onready var buttons: HBoxContainer = $Buttons
-@onready var close: Button = $Close
-
-var time: float = 0
-var mouse_offset: Vector2
-var is_dragging: bool
-var mouse_in: bool
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+extends Control
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	arrange_string(time)
+@onready var timer: Timer = $MarginContainer/Timer
 
-func _input(event: InputEvent) -> void:
-	if Input.is_action_pressed("left click") and mouse_in:
-		window.start_drag()
+@onready var time_text: Label = $MarginContainer/VBoxContainer/Time
 
-func arrange_string(_time: float) -> void:
-	var dict: Dictionary = convert_time(_time)
-	var array: Array = [str(dict["Hours"]), str(dict["Minutes"]).pad_zeros(2), str(dict["Seconds"]).pad_zeros(2)]
-	if dict["Hours"] == 0: array.remove_at(0)
+@onready var buttons: CenterContainer = $MarginContainer/VBoxContainer/Buttons
+
+@onready var pause: Button = $MarginContainer/VBoxContainer/Buttons/Buttons/Pause
+@onready var start: Button = $MarginContainer/VBoxContainer/Buttons/Buttons/Start
+@onready var reset: Button = $MarginContainer/VBoxContainer/Buttons/Buttons/Reset
+
+
+
+@export var stop_at: float = 0.0
+@export var play_icon: CompressedTexture2D
+@export var pause_icon: CompressedTexture2D
+
+var time: float = 0.0
+var time_milli: int
+var time_sec: int
+var time_min: int
+var time_hour: int
+
+
+
+func hide_buttons(visible: bool) -> void:
+	buttons.visible = visible
+
+
+func _on_pause_pressed() -> void:
+	if Input.is_action_pressed("Alt"): return
+	timer.paused = !timer.paused
+	if timer.paused: pause.icon = play_icon
+	else: pause.icon = pause_icon
+
+
+func _on_start_pressed() -> void:
+	if Input.is_action_pressed("Alt"): return
+	timer.start()
+	start.visible = false
+	pause.visible = true
+	reset.disabled = false
+
+
+func _on_reset_pressed() -> void:
+	if Input.is_action_pressed("Alt"): return
+	timer.paused = false
+	timer.stop()
+	time = 0.0
+	start.visible = true
+	pause.visible = false
+	reset.disabled = true
+
+
+func _on_timer_timeout() -> void:
+	time += timer.wait_time
+	if stop_at != 0.0 and time >= stop_at:
+		_on_reset_pressed()
 	
+	time_milli = int(str(time).pad_decimals(1).right(1).to_int())
+	time_sec = int(time) % 60
+	time_min = int(time / 60) % 60
+	time_hour = int(time / 3600)
 	
-	var ms: String = str(_time).pad_decimals(1).right(1)
-	label.text = ":".join(array) + "." + ms
+	if time_hour > 0:
+		time_text.text = str(time_hour) + ":" + str(time_min).pad_zeros(2) + ":" + str(time_sec).pad_zeros(2)+"."+str(time_milli)
 	
-
-
-func convert_time(seconds: int):
-	var hours = int(seconds / 3600)
-	var minutes = int((seconds % 3600) / 60)
-	var remainingSeconds = int(seconds % 60)
-	return {
-		"Hours": hours,
-		"Minutes": minutes,
-		"Seconds": remainingSeconds
-		}
-
-
-func _on_s_timeout() -> void:
-	time += 0.1
-
-
-func _on_mouse_entered() -> void:
-	mouse_in = true
-
-
-func _on_mouse_exited() -> void:
-	mouse_in = false
-
-
-func _on_close_button_down() -> void:
-	if Input.is_action_just_pressed("left click"): 
-		window.queue_free()
-
-func _on_pause_button_down() -> void:
-	if Input.is_action_just_pressed("left click"):
-		_1s.paused = !_1s.paused
-
-func _on_reset_button_down() -> void:
-	if Input.is_action_just_pressed("left click"):
-		if _1s.paused: _1s.paused = false
-		_1s.stop()
-		time = 0
-		start.visible = true
-		buttons.visible = false
-
-func _on_start_button_down() -> void:
-	if Input.is_action_just_pressed("left click"):
-		if _1s.is_stopped(): _1s.start()
-		elif _1s.paused: _1s.paused = false
-		start.visible = false
-		buttons.visible = true
+	elif time_min > 0:
+		time_text.text = str(time_min) + ":" + str(time_sec)+"."+str(time_milli)
+	
+	else: time_text.text = str(time_sec)+"."+str(time_milli)

@@ -6,6 +6,8 @@ var path_to_config: String = "user://config.cfg"
 
 
 func _ready() -> void:
+	await get_tree().physics_frame
+	
 	var error: Error = load_config()
 	if error != OK:
 		print("Failed to load config with error : " + str(error))
@@ -43,8 +45,8 @@ func default_config() -> Error:
 func apply_config() -> void:
 	TranslationServer.set_locale(config.get_value("Miscellaneous", "Language"))
 	
-	Engine.max_fps = config.get_value("Miscellaneous", "MaxFPS")
-	# Add here for applying some things of th config
+	Engine.max_fps
+	# Add here for applying some things of the config
 
 
 # Use config.save(config.path_to_config) to save, and add error etc...
