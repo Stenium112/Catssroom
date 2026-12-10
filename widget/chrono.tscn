@@ -1,157 +1,119 @@
 [gd_scene format=3 uid="uid://bwx3ryl00enrh"]
 
 [ext_resource type="Theme" uid="uid://w8bybooxrfq2" path="res://assets/themes/style.tres" id="1_5wniu"]
-[ext_resource type="PackedScene" uid="uid://cj0dc13t2b4t5" path="res://components/widget.tscn" id="1_7yc78"]
 [ext_resource type="Script" uid="uid://0onsv2q1w55n" path="res://widget/chrono.gd" id="2_6uio6"]
-[ext_resource type="Texture2D" uid="uid://dt6qd21k4ol1v" path="res://assets/images/pause.svg" id="4_h1noe"]
-[ext_resource type="Texture2D" uid="uid://uogu745oiji1" path="res://assets/images/play.svg" id="5_sus82"]
-[ext_resource type="Texture2D" uid="uid://bvm1jjwo3smm8" path="res://assets/images/reset.svg" id="6_76fug"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7yc78"]
-content_margin_left = 5.0
-content_margin_top = 5.0
-content_margin_right = 5.0
-content_margin_bottom = 5.0
-bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
+[node name="Chrono" type="Window" unique_id=1068711943]
+transparent_bg = true
+oversampling_override = 1.0
+title = "Chronometer"
+initial_position = 4
+size = Vector2i(250, 250)
+unresizable = true
+borderless = true
+always_on_top = true
+transparent = true
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h1noe"]
-content_margin_left = 5.0
-content_margin_top = 5.0
-content_margin_right = 5.0
-content_margin_bottom = 5.0
-bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sus82"]
-content_margin_left = 5.0
-content_margin_top = 5.0
-content_margin_right = 5.0
-content_margin_bottom = 5.0
-bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_76fug"]
-content_margin_left = 5.0
-content_margin_top = 5.0
-content_margin_right = 5.0
-content_margin_bottom = 5.0
-bg_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3rnxq"]
-content_margin_left = 5.0
-content_margin_top = 5.0
-content_margin_right = 5.0
-content_margin_bottom = 5.0
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
-
-[node name="Stopwatch" type="Control" unique_id=1937489531]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme = ExtResource("1_5wniu")
-
-[node name="Widget" parent="." unique_id=183197208 node_paths=PackedStringArray("widget", "container") instance=ExtResource("1_7yc78")]
-widget = NodePath("Stopwatch")
-widget_name = "Stopwatch"
-container = NodePath("Stopwatch/MarginContainer")
-
-[node name="Stopwatch" type="Panel" parent="Widget" unique_id=710862953]
-offset_right = 111.0
-offset_bottom = 138.0
+[node name="Panel" type="Panel" parent="." unique_id=710862953]
+offset_right = 500.0
+offset_bottom = 500.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 1
 mouse_behavior_recursive = 2
 theme = ExtResource("1_5wniu")
 script = ExtResource("2_6uio6")
-play_icon = ExtResource("5_sus82")
-pause_icon = ExtResource("4_h1noe")
 
-[node name="MarginContainer" type="MarginContainer" parent="Widget/Stopwatch" unique_id=1652844420]
-layout_mode = 0
-offset_right = 20.0
-offset_bottom = 20.0
+[node name="Label" type="Label" parent="Panel" unique_id=1400568548]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -23.0
+offset_right = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 96
+
+[node name="Close" type="Button" parent="Panel" unique_id=519394797]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.05
+offset_left = -18.0
+offset_bottom = 31.0
+grow_horizontal = 0
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 64
+text = "X"
+flat = true
+
+[node name="Start" type="Button" parent="Panel" unique_id=1746656490]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.95
+anchor_right = 0.5
+anchor_bottom = 0.95
+offset_left = -23.0
+offset_top = -31.0
+offset_right = 23.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+mouse_default_cursor_shape = 2
 theme = ExtResource("1_5wniu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "START_BTN"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Widget/Stopwatch/MarginContainer" unique_id=1701449078]
-layout_mode = 2
+[node name="1s" type="Timer" parent="Panel" unique_id=401785357]
+wait_time = 0.1
+ignore_time_scale = true
 
-[node name="Time" type="Label" parent="Widget/Stopwatch/MarginContainer/VBoxContainer" unique_id=1725200599]
-layout_mode = 2
-theme = ExtResource("1_5wniu")
-text = "0:0"
-horizontal_alignment = 1
-
-[node name="Buttons" type="CenterContainer" parent="Widget/Stopwatch/MarginContainer/VBoxContainer" unique_id=374231728]
-layout_mode = 2
-
-[node name="Buttons" type="HBoxContainer" parent="Widget/Stopwatch/MarginContainer/VBoxContainer/Buttons" unique_id=140627957]
-layout_mode = 2
-theme = ExtResource("1_5wniu")
-
-[node name="Pause" type="Button" parent="Widget/Stopwatch/MarginContainer/VBoxContainer/Buttons/Buttons" unique_id=2024842485]
+[node name="Buttons" type="HBoxContainer" parent="Panel" unique_id=395948108]
 visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.95
+anchor_right = 0.5
+anchor_bottom = 0.95
+offset_left = -188.0
+offset_top = -96.0
+offset_right = 188.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Pause" type="Button" parent="Panel/Buttons" unique_id=1196055363]
 layout_mode = 2
+mouse_filter = 1
+mouse_default_cursor_shape = 2
 theme = ExtResource("1_5wniu")
-theme_override_styles/normal = SubResource("StyleBoxFlat_7yc78")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_h1noe")
-theme_override_styles/hover = SubResource("StyleBoxFlat_sus82")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_76fug")
-theme_override_styles/focus = SubResource("StyleBoxFlat_3rnxq")
-icon = ExtResource("4_h1noe")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "PAUSE_BTN"
 
-[node name="Start" type="Button" parent="Widget/Stopwatch/MarginContainer/VBoxContainer/Buttons/Buttons" unique_id=349768244]
+[node name="Reset" type="Button" parent="Panel/Buttons" unique_id=1451629815]
 layout_mode = 2
+mouse_filter = 1
+mouse_default_cursor_shape = 2
 theme = ExtResource("1_5wniu")
-theme_override_styles/normal = SubResource("StyleBoxFlat_7yc78")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_h1noe")
-theme_override_styles/hover = SubResource("StyleBoxFlat_sus82")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_76fug")
-theme_override_styles/focus = SubResource("StyleBoxFlat_3rnxq")
-icon = ExtResource("5_sus82")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "RESET_BTN"
 
-[node name="Reset" type="Button" parent="Widget/Stopwatch/MarginContainer/VBoxContainer/Buttons/Buttons" unique_id=251037449]
-layout_mode = 2
-theme = ExtResource("1_5wniu")
-theme_override_styles/normal = SubResource("StyleBoxFlat_7yc78")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_h1noe")
-theme_override_styles/hover = SubResource("StyleBoxFlat_sus82")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_76fug")
-theme_override_styles/focus = SubResource("StyleBoxFlat_3rnxq")
-icon = ExtResource("6_76fug")
-
-[node name="Timer" type="Timer" parent="Widget/Stopwatch/MarginContainer" unique_id=1880897087]
-wait_time = 0.05
-
-[connection signal="mouse_entered" from="Widget/Stopwatch" to="Widget/Stopwatch" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Widget/Stopwatch" to="Widget/Stopwatch" method="_on_mouse_exited"]
-[connection signal="pressed" from="Widget/Stopwatch/MarginContainer/VBoxContainer/Buttons/Buttons/Pause" to="Widget/Stopwatch" method="_on_pause_pressed"]
-[connection signal="pressed" from="Widget/Stopwatch/MarginContainer/VBoxContainer/Buttons/Buttons/Start" to="Widget/Stopwatch" method="_on_start_pressed"]
-[connection signal="pressed" from="Widget/Stopwatch/MarginContainer/VBoxContainer/Buttons/Buttons/Reset" to="Widget/Stopwatch" method="_on_reset_pressed"]
-[connection signal="timeout" from="Widget/Stopwatch/MarginContainer/Timer" to="Widget/Stopwatch" method="_on_timer_timeout"]
+[connection signal="mouse_entered" from="Panel" to="Panel" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Panel" to="Panel" method="_on_mouse_exited"]
+[connection signal="button_down" from="Panel/Close" to="Panel" method="_on_close_button_down"]
+[connection signal="button_down" from="Panel/Start" to="Panel" method="_on_start_button_down"]
+[connection signal="timeout" from="Panel/1s" to="Panel" method="_on_s_timeout"]
+[connection signal="button_down" from="Panel/Buttons/Pause" to="Panel" method="_on_pause_button_down"]
+[connection signal="button_down" from="Panel/Buttons/Reset" to="Panel" method="_on_reset_button_down"]

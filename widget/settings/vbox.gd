@@ -1,12 +1,11 @@
 extends VBoxContainer
 
-@onready var language: OptionButton = $Misc/Language/Language
-@onready var language_label: Label = $Misc/Language/Label
-
+@onready var language: OptionButton = $Language/Language
+@onready var language_text: RichTextLabel = $"Language/Language Text"
 
 func re_adjust_child() -> void:
 	
-	language.position.x = language_label.get_total_character_count() * 18 # some magic number
+	language.position.x = language_text.get_total_character_count() * 18 # some magic number
 	
 	var array: Array
 	
