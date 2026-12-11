@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://dhuask3a5mi4e"]
+
+[ext_resource type="Script" uid="uid://nlolxk8gltb1" path="res://src/components/clock.gd" id="1_2q5u1"]
+[ext_resource type="Texture2D" uid="uid://bauup0sb7aufd" path="res://src/assets/images/clock_bg.svg" id="1_wqut8"]
+[ext_resource type="Texture2D" uid="uid://dk7m5fmogdkey" path="res://src/assets/images/clock_seconds.svg" id="2_2q5u1"]
+[ext_resource type="Texture2D" uid="uid://dsr2nh2xy5e8i" path="res://src/assets/images/clock_minutes.svg" id="3_fe8qr"]
+[ext_resource type="Shader" uid="uid://c3lgboqjgj352" path="res://src/assets/shader/replace_color.gdshader" id="4_w552n"]
+[ext_resource type="Texture2D" uid="uid://b8dd0hsn107ju" path="res://src/assets/images/clock_hours.svg" id="5_vl26x"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w552n"]
+shader = ExtResource("4_w552n")
+shader_parameter/target_color = Color(0, 0, 0, 1)
+shader_parameter/replace_color = Color(0.16078432, 0.16078432, 0.16078432, 1)
+shader_parameter/tolerance = 0.05
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2q5u1"]
+shader = ExtResource("4_w552n")
+shader_parameter/target_color = Color(0, 0, 0, 1)
+shader_parameter/replace_color = Color(1, 0, 0, 1)
+shader_parameter/tolerance = 0.05
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wqut8"]
+shader = ExtResource("4_w552n")
+shader_parameter/target_color = Color(0, 0, 0, 1)
+shader_parameter/replace_color = Color(0.2509804, 0.2509804, 0.2509804, 1)
+shader_parameter/tolerance = 0.05
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fe8qr"]
+shader = ExtResource("4_w552n")
+shader_parameter/target_color = Color(0, 0, 0, 1)
+shader_parameter/replace_color = Color(0.2509804, 0.2509804, 0.2509804, 1)
+shader_parameter/tolerance = 0.05
+
+[node name="Clock" type="Control" unique_id=2111656173]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2q5u1")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1228299660]
+material = SubResource("ShaderMaterial_w552n")
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_wqut8")
+
+[node name="Seconds" type="TextureRect" parent="." unique_id=472389325]
+material = SubResource("ShaderMaterial_2q5u1")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -20.0
+offset_right = 175.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_2q5u1")
+
+[node name="Minutes" type="TextureRect" parent="." unique_id=1368513889]
+material = SubResource("ShaderMaterial_wqut8")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -20.0
+offset_right = 175.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_fe8qr")
+
+[node name="Hours" type="TextureRect" parent="." unique_id=1831815610]
+texture_filter = 1
+material = SubResource("ShaderMaterial_fe8qr")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -20.0
+offset_right = 175.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_vl26x")

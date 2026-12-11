@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://7p2bc3shc6rf"]
+
+[ext_resource type="PackedScene" uid="uid://cj0dc13t2b4t5" path="res://src/components/widget.tscn" id="1_q23gf"]
+[ext_resource type="Theme" uid="uid://w8bybooxrfq2" path="res://src/assets/themes/style.tres" id="2_ohshx"]
+[ext_resource type="Script" uid="uid://wqyg2pqvrkp5" path="res://src/widget/display/picture.gd" id="3_s5k64"]
+[ext_resource type="Texture2D" uid="uid://mrd8pe6awd3k" path="res://src/assets/images/icon.svg" id="4_q23gf"]
+[ext_resource type="PackedScene" uid="uid://bjdfxlt3jv8e" path="res://src/widget/property_inspector/property_inspector.tscn" id="5_46bg8"]
+
+[node name="Picture" type="Control" unique_id=159169772]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_right = -376.0
+offset_bottom = 83.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Widget" parent="." unique_id=183197208 node_paths=PackedStringArray("widget", "container", "property_inspector") instance=ExtResource("1_q23gf")]
+position = Vector2i(0, 0)
+size = Vector2i(1000, 1000)
+widget = NodePath("Picture")
+widget_name = "Picture"
+container = NodePath("Picture/MarginContainer")
+property_inspector = NodePath("PropertyInspector")
+
+[node name="Picture" type="Panel" parent="Widget" unique_id=1085465216]
+theme = ExtResource("2_ohshx")
+script = ExtResource("3_s5k64")
+
+[node name="MarginContainer" type="MarginContainer" parent="Widget/Picture" unique_id=734518461]
+layout_mode = 0
+offset_right = 276.0
+offset_bottom = 276.0
+theme = ExtResource("2_ohshx")
+
+[node name="TextureRect" type="TextureRect" parent="Widget/Picture/MarginContainer" unique_id=541029394]
+layout_mode = 2
+texture = ExtResource("4_q23gf")
+stretch_mode = 5
+
+[node name="PropertyInspector" parent="Widget" unique_id=538369617 node_paths=PackedStringArray("widget") instance=ExtResource("5_46bg8")]
+modulate = Color(1, 1, 1, 0.49019608)
+widget = NodePath("../Picture")
+is_picture = true

@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://5qgxigt8q357"]
+
+[ext_resource type="PackedScene" uid="uid://cj0dc13t2b4t5" path="res://src/components/widget.tscn" id="1_bwdp6"]
+[ext_resource type="Theme" uid="uid://w8bybooxrfq2" path="res://src/assets/themes/style.tres" id="1_yyx1x"]
+[ext_resource type="Script" uid="uid://7kys11xfa356" path="res://src/widget/settings.gd" id="2_xsfql"]
+[ext_resource type="Script" uid="uid://3nws2t7fs8c3" path="res://src/widget/settings/config.gd" id="4_60ey5"]
+[ext_resource type="Script" uid="uid://dbh573bsdx6qb" path="res://src/widget/settings/update.gd" id="4_j71q5"]
+
+[node name="Settings" type="Control" unique_id=426868466]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Widget" parent="." unique_id=183197208 node_paths=PackedStringArray("widget", "container") instance=ExtResource("1_bwdp6")]
+position = Vector2i(0, 0)
+size = Vector2i(300, 300)
+widget = NodePath("Settings")
+widget_name = "Settings"
+container = NodePath("Settings/MarginContainer")
+
+[node name="Settings" type="Panel" parent="Widget" unique_id=1200577794]
+offset_right = 500.0
+offset_bottom = 500.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 1
+theme = ExtResource("1_yyx1x")
+script = ExtResource("2_xsfql")
+
+[node name="MarginContainer" type="MarginContainer" parent="Widget/Settings" unique_id=1101185362]
+layout_mode = 0
+offset_right = 523.0
+offset_bottom = 461.0
+theme = ExtResource("1_yyx1x")
+
+[node name="Settings" type="VBoxContainer" parent="Widget/Settings/MarginContainer" unique_id=144634670]
+layout_mode = 2
+theme = ExtResource("1_yyx1x")
+theme_override_constants/separation = 40
+
+[node name="SettingsLabel" type="Label" parent="Widget/Settings/MarginContainer/Settings" unique_id=1342462339]
+layout_mode = 2
+mouse_filter = 1
+theme = ExtResource("1_yyx1x")
+theme_override_font_sizes/font_size = 64
+text = "SETTINGS_TXT"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Widget/Settings/MarginContainer/Settings" unique_id=1337022410]
+layout_mode = 2
+
+[node name="Misc" type="VBoxContainer" parent="Widget/Settings/MarginContainer/Settings" unique_id=189097711]
+layout_mode = 2
+theme = ExtResource("1_yyx1x")
+
+[node name="Language" type="HBoxContainer" parent="Widget/Settings/MarginContainer/Settings/Misc" unique_id=554589440]
+layout_mode = 2
+tooltip_text = "LANG_TOOLTIP"
+theme = ExtResource("1_yyx1x")
+
+[node name="Label" type="Label" parent="Widget/Settings/MarginContainer/Settings/Misc/Language" unique_id=175031541]
+layout_mode = 2
+text = "LANG_TXT"
+
+[node name="Language" type="OptionButton" parent="Widget/Settings/MarginContainer/Settings/Misc/Language" unique_id=573838669]
+layout_mode = 2
+mouse_filter = 1
+theme = ExtResource("1_yyx1x")
+theme_override_font_sizes/font_size = 32
+clip_text = true
+selected = 0
+item_count = 2
+popup/item_0/text = "ENGLISH_TXT"
+popup/item_0/id = 0
+popup/item_1/text = "FRENCH_TXT"
+popup/item_1/id = 1
+
+[node name="FPS" type="HBoxContainer" parent="Widget/Settings/MarginContainer/Settings/Misc" unique_id=1585884460]
+layout_mode = 2
+tooltip_text = "FPS_TOOLTIP"
+theme = ExtResource("1_yyx1x")
+
+[node name="FPSText" type="Label" parent="Widget/Settings/MarginContainer/Settings/Misc/FPS" unique_id=287584252]
+layout_mode = 2
+text = "FPS_SETTINGS_TXT"
+
+[node name="FPSSelect" type="SpinBox" parent="Widget/Settings/MarginContainer/Settings/Misc/FPS" unique_id=2005597761]
+layout_mode = 2
+mouse_filter = 1
+theme = ExtResource("1_yyx1x")
+min_value = 1.0
+max_value = 500.0
+value = 60.0
+rounded = true
+allow_greater = true
+suffix = "FPS"
+
+[node name="HSeparator2" type="HSeparator" parent="Widget/Settings/MarginContainer/Settings" unique_id=1428427811]
+layout_mode = 2
+
+[node name="Update" type="HBoxContainer" parent="Widget/Settings/MarginContainer/Settings" unique_id=1256721034]
+layout_mode = 2
+theme = ExtResource("1_yyx1x")
+script = ExtResource("4_j71q5")
+
+[node name="Label" type="Label" parent="Widget/Settings/MarginContainer/Settings/Update" unique_id=67092615]
+layout_mode = 2
+mouse_filter = 1
+theme = ExtResource("1_yyx1x")
+
+[node name="Label2" type="Label" parent="Widget/Settings/MarginContainer/Settings/Update" unique_id=162576945]
+layout_mode = 2
+tooltip_text = "UPDATE_TOOLTIP"
+mouse_filter = 1
+theme = ExtResource("1_yyx1x")
+
+[node name="Button" type="Button" parent="Widget/Settings/MarginContainer/Settings/Update" unique_id=233546421]
+visible = false
+layout_mode = 2
+mouse_filter = 1
+theme = ExtResource("1_yyx1x")
+
+[node name="HTTPRequest" type="HTTPRequest" parent="Widget/Settings/MarginContainer/Settings/Update" unique_id=412956729]
+
+[node name="HSeparator3" type="HSeparator" parent="Widget/Settings/MarginContainer/Settings" unique_id=554166832]
+layout_mode = 2
+
+[node name="Config" type="HBoxContainer" parent="Widget/Settings/MarginContainer/Settings" unique_id=100195845]
+layout_mode = 2
+theme = ExtResource("1_yyx1x")
+script = ExtResource("4_60ey5")
+
+[node name="Load" type="Button" parent="Widget/Settings/MarginContainer/Settings/Config" unique_id=1699805547]
+layout_mode = 2
+tooltip_text = "LOAD_SETTINGS_TOOLTIP"
+text = "LOAD_BTN"
+
+[node name="Reset" type="Button" parent="Widget/Settings/MarginContainer/Settings/Config" unique_id=2032062610]
+layout_mode = 2
+tooltip_text = "RESET_SETTINGS_TOOLTIP"
+text = "RESET_BTN"
+
+[node name="Save" type="Button" parent="Widget/Settings/MarginContainer/Settings/Config" unique_id=28586017]
+layout_mode = 2
+tooltip_text = "SAVE_SETTINGS_TOOLTIP"
+text = "SAVE_BTN"
+
+[connection signal="mouse_entered" from="Widget/Settings" to="Widget/Settings" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Widget/Settings" to="Widget/Settings" method="_on_mouse_exited"]
+[connection signal="button_down" from="Widget/Settings/MarginContainer/Settings/Misc/Language/Language" to="Widget/Settings" method="_on_language_button_down"]
+[connection signal="pressed" from="Widget/Settings/MarginContainer/Settings/Update/Button" to="Widget/Settings/MarginContainer/Settings/Update" method="_on_button_pressed"]
+[connection signal="request_completed" from="Widget/Settings/MarginContainer/Settings/Update/HTTPRequest" to="Widget/Settings/MarginContainer/Settings/Update" method="_on_http_request_request_completed"]
+[connection signal="pressed" from="Widget/Settings/MarginContainer/Settings/Config/Load" to="Widget/Settings/MarginContainer/Settings/Config" method="_on_load_pressed"]
+[connection signal="pressed" from="Widget/Settings/MarginContainer/Settings/Config/Reset" to="Widget/Settings/MarginContainer/Settings/Config" method="_on_reset_pressed"]
+[connection signal="pressed" from="Widget/Settings/MarginContainer/Settings/Config/Save" to="Widget/Settings/MarginContainer/Settings/Config" method="_on_save_pressed"]

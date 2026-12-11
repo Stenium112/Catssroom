@@ -1,0 +1,63 @@
+keys,en,fr
+DISPLAY_BTN,Display,Affichage
+TIME_BTN,Time,Temps
+OTHER_BTN,Other,Autres
+SETTINGS_BTN,Settings,Paramètres
+TEXT_BTN,Text,Texte
+PICTURE_BTN,Picture,Image
+STOPWATCH_BTN,Stopwacth,Chronomètre
+TIMER_BTN,Timer,Minuteur
+CLOCK_BTN,Clock,Horloge
+WEBSITE_BTN,Website,Site Web
+BOLD_BTN,Bold,Gras
+ITALICS_BTN,Italics,Italique
+UNDERLINE_BTN,Underline,Sousligner
+LOAD_BTN,Load,Charger
+RESET_BTN,Reset,Reset
+SAVE_BTN,Save,Sauvegarder
+BACKGROUND_BTN,Background : ,Fond d'écran : 
+PROPERTY_INSPECTOR_TXT,Property Inspector, Inspecteur de propriété
+COLOR_TXT,Color : , Couleur : 
+CORNER_TXT,Corner : ,Coin : 
+TEXT_EDITOR_TXT,Text Editor,Éditeur de texte
+STOPWATCH_TXT,Stopwatch, Minuteur
+HIDE_BUTTONS_TXT,Hide Buttons : ,Cacher les boutons
+STOP_AT_TXT,Stop at :, Arrêter à : 
+PICTURE_TXT,Picture, Image
+SIZE_TXT,Size : , Taille : 
+TRANSPARENCY_TXT,Transparency : ,Transparence : 
+SETTINGS_TXT,Settings,Paramètres
+LANG_TXT,Language : ,Langue : 
+ENGLISH_TXT,English,Anglais
+FRENCH_TXT,French,Français
+FPS_SETTINGS_TXT,FPS : ,IPS : 
+FPS_TXT,FPS,IPS
+CLOSE_TOOLTIP,Close widget,Fermer le widget
+HIDE_TOOLTIP,Hide wdiget,Cacher le widget
+DISPLAY_TOOLTIP,Widget about display,Widget d'affichage
+TIME_TOOLTIP,Widget about time,Widget de temps
+OTHER_TOOLTIP,Other widget,Autres widget
+SETTINGS_TOOLTIP,Settings of Catssroom,Paramètres de Catssroom
+FPS_TOOLTIP,Change the Max FPS of the app,Changer l'IPS max de l'application
+COLOR_PROPERTY_TOOLTIP,Change color of widget,Changer la couleur du widget
+CORNER_PROPERTY_TOOLTIP,Change the roundness of corners,Changer la rondeur des coins
+BOLD_TOOLTIP,Make text bold,Met le texte en gras
+ITALICS_TOOLTIP,Make text italics,Met le texte en italique
+UNDERLINE_TOOLTIP,Underline text,Sousligne le texte
+SIZE_TOOLTIP,Change the size of the widget,Changer la taille du widget
+TEXT_EDIT_TOOLTIP,Edit the displayed text,Modifier le texte affiché
+LOAD_PROPERTY_TOOLTIP,Load a preset for this widget,Charger un preset pour ce widget
+SAVE_PROPERTY_TOOLTIP,Save a preset of this widget,Sauvegarde le preset de ce widget
+RESET_PROPERTY_TOOLTIP,Reset to the latest preset,Rénitialise au dernier preset
+PICTURE_TOOLTIP,Load a picture to display,Charger une image a affiché
+PICTURE_SIZE_TOOLTIP,Change the size of the picture,Changer la taille de l'image
+TRANSPARENCY_TOOLTIP,Change the transparency of the picture,Changer la transparence de l'image
+BACKGROUND_PICTURE_TOOLTIP,Make the picture a background,Met l'image en fond
+START_STOPWATCH_TOOLTIP,Start the stopwach,Démarre le chronomètre
+RESET_STOPWATCH_TOOLTIP,Reset the stopwatch,Reset le chronomètre
+HIDE_BUTTONS_TOOLTIP,Hide stopwatch buttons,Cacher les boutons du chronomètres
+STOP_AT_TOOLTIP,Stop the stopwatch at,Arréter le chronomètre à
+HOUR_STOP_AT_TOOLTIP,Hour to stop,Heure d'arrêt
+MIN_STOP_AT_TOOLTIP,Minute to stop,Minute d'arrêt
+SEC_STOP_AT_TOOLTIP,Second to stop,Seconde d'arrêt
+STOP_STOPWATCH_TOOLTIP,Stop the stopwatch,Arrête le chronomètre

@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://cppug3pcg6k2t"]
+
+[ext_resource type="Theme" uid="uid://w8bybooxrfq2" path="res://src/assets/themes/style.tres" id="1_h44ph"]
+[ext_resource type="PackedScene" uid="uid://cj0dc13t2b4t5" path="res://src/components/widget.tscn" id="2_rj0sd"]
+[ext_resource type="PackedScene" uid="uid://bjdfxlt3jv8e" path="res://src/widget/property_inspector/property_inspector.tscn" id="3_1x6pi"]
+[ext_resource type="Script" uid="uid://dl1bllno1vbe7" path="res://src/widget/time/timer.gd" id="4_h44ph"]
+[ext_resource type="Texture2D" uid="uid://uogu745oiji1" path="res://src/assets/images/play.svg" id="5_0arrc"]
+[ext_resource type="Texture2D" uid="uid://dt6qd21k4ol1v" path="res://src/assets/images/pause.svg" id="6_mw264"]
+[ext_resource type="Texture2D" uid="uid://bvm1jjwo3smm8" path="res://src/assets/images/reset.svg" id="7_8n43g"]
+[ext_resource type="AudioStream" uid="uid://dk52ortmrd5fj" path="res://src/assets/sound/timer_song.wav" id="8_rj0sd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7yc78"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h1noe"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sus82"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_76fug"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3rnxq"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[node name="Timer" type="Control" unique_id=1937489531]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("1_h44ph")
+
+[node name="Widget" parent="." unique_id=183197208 node_paths=PackedStringArray("widget", "container", "property_inspector") instance=ExtResource("2_rj0sd")]
+audio_listener_enable_2d = true
+position = Vector2i(0, 0)
+widget = NodePath("Timer")
+widget_name = "Stopwatch"
+container = NodePath("Timer/MarginContainer")
+property_inspector = NodePath("PropertyInspector")
+
+[node name="PropertyInspector" parent="Widget" unique_id=538369617 node_paths=PackedStringArray("widget") instance=ExtResource("3_1x6pi")]
+widget = NodePath("../Timer")
+
+[node name="Timer" type="Panel" parent="Widget" unique_id=710862953]
+offset_right = 111.0
+offset_bottom = 138.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 1
+mouse_behavior_recursive = 2
+theme = ExtResource("1_h44ph")
+script = ExtResource("4_h44ph")
+play_icon = ExtResource("5_0arrc")
+pause_icon = ExtResource("6_mw264")
+
+[node name="MarginContainer" type="MarginContainer" parent="Widget/Timer" unique_id=1652844420]
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+theme = ExtResource("1_h44ph")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Widget/Timer/MarginContainer" unique_id=1701449078]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="Widget/Timer/MarginContainer/VBoxContainer" unique_id=79053296]
+layout_mode = 2
+text = "1:00"
+placeholder_text = "00:00"
+alignment = 1
+max_length = 12
+
+[node name="Buttons" type="CenterContainer" parent="Widget/Timer/MarginContainer/VBoxContainer" unique_id=374231728]
+layout_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Widget/Timer/MarginContainer/VBoxContainer/Buttons" unique_id=140627957]
+layout_mode = 2
+theme = ExtResource("1_h44ph")
+
+[node name="Pause" type="Button" parent="Widget/Timer/MarginContainer/VBoxContainer/Buttons/Buttons" unique_id=2024842485]
+visible = false
+layout_mode = 2
+tooltip_text = "PAUSE_TIMER_TOOLTIP"
+theme = ExtResource("1_h44ph")
+theme_override_styles/normal = SubResource("StyleBoxFlat_7yc78")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h1noe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sus82")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_76fug")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3rnxq")
+icon = ExtResource("6_mw264")
+
+[node name="Start" type="Button" parent="Widget/Timer/MarginContainer/VBoxContainer/Buttons/Buttons" unique_id=349768244]
+layout_mode = 2
+tooltip_text = "START_TIMER_TOOLTIP"
+theme = ExtResource("1_h44ph")
+theme_override_styles/normal = SubResource("StyleBoxFlat_7yc78")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h1noe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sus82")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_76fug")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3rnxq")
+icon = ExtResource("5_0arrc")
+
+[node name="Reset" type="Button" parent="Widget/Timer/MarginContainer/VBoxContainer/Buttons/Buttons" unique_id=251037449]
+layout_mode = 2
+tooltip_text = "RESET_TIMER_TOOLTIP"
+theme = ExtResource("1_h44ph")
+theme_override_styles/normal = SubResource("StyleBoxFlat_7yc78")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h1noe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sus82")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_76fug")
+theme_override_styles/focus = SubResource("StyleBoxFlat_3rnxq")
+icon = ExtResource("7_8n43g")
+
+[node name="Timer" type="Timer" parent="Widget/Timer/MarginContainer" unique_id=1880897087]
+wait_time = 60.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1054333256]
+stream = ExtResource("8_rj0sd")
+mix_target = 2
+
+[connection signal="mouse_entered" from="Widget/Timer" to="Widget/Timer" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Widget/Timer" to="Widget/Timer" method="_on_mouse_exited"]
+[connection signal="pressed" from="Widget/Timer/MarginContainer/VBoxContainer/Buttons/Buttons/Pause" to="Widget/Timer" method="_on_pause_pressed"]
+[connection signal="pressed" from="Widget/Timer/MarginContainer/VBoxContainer/Buttons/Buttons/Start" to="Widget/Timer" method="_on_start_pressed"]
+[connection signal="pressed" from="Widget/Timer/MarginContainer/VBoxContainer/Buttons/Buttons/Reset" to="Widget/Timer" method="_on_reset_pressed"]
+[connection signal="timeout" from="Widget/Timer/MarginContainer/Timer" to="Widget/Timer" method="_on_timer_timeout"]
+[connection signal="finished" from="AudioStreamPlayer" to="Widget/Timer" method="_on_audio_stream_player_finished"]

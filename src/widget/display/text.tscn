@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://ba7jnuyeah17y"]
+
+[ext_resource type="PackedScene" uid="uid://cj0dc13t2b4t5" path="res://src/components/widget.tscn" id="1_b2iu0"]
+[ext_resource type="Script" uid="uid://b2dw282po2vgx" path="res://src/widget/display/text.gd" id="1_f8xv0"]
+[ext_resource type="Theme" uid="uid://w8bybooxrfq2" path="res://src/assets/themes/style.tres" id="1_tkfl6"]
+[ext_resource type="PackedScene" uid="uid://bjdfxlt3jv8e" path="res://src/widget/property_inspector/property_inspector.tscn" id="2_n26qc"]
+
+[node name="Text" type="Control" unique_id=1954015052]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Widget" parent="." unique_id=183197208 node_paths=PackedStringArray("widget", "container", "property_inspector") instance=ExtResource("1_b2iu0")]
+position = Vector2i(0, 0)
+widget = NodePath("Text")
+widget_name = "Text"
+container = NodePath("Text/MarginContainer")
+property_inspector = NodePath("PropertyInspector")
+
+[node name="PropertyInspector" parent="Widget" unique_id=538369617 node_paths=PackedStringArray("widget") instance=ExtResource("2_n26qc")]
+widget = NodePath("../Text")
+is_text = true
+
+[node name="Text" type="Panel" parent="Widget" unique_id=790751693]
+scale = Vector2(0.5, 0.5)
+mouse_filter = 1
+theme = ExtResource("1_tkfl6")
+script = ExtResource("1_f8xv0")
+
+[node name="MarginContainer" type="MarginContainer" parent="Widget/Text" unique_id=1382892040]
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Widget/Text/MarginContainer" unique_id=1735284457]
+layout_mode = 2
+theme = ExtResource("1_tkfl6")
+bbcode_enabled = true
+text = "Right Click"
+fit_content = true
+autowrap_mode = 0
+
+[connection signal="mouse_entered" from="Widget/Text" to="Widget/Text" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Widget/Text" to="Widget/Text" method="_on_mouse_exited"]

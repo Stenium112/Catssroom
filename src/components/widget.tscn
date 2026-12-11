@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cj0dc13t2b4t5"]
+
+[ext_resource type="Script" uid="uid://ca0f5i6yhm5af" path="res://src/components/widget.gd" id="1_qftlw"]
+
+[node name="Widget" type="Window" unique_id=183197208]
+transparent_bg = true
+oversampling_override = 1.0
+position = Vector2i(0, 36)
+unresizable = true
+borderless = true
+always_on_top = true
+transparent = true
+script = ExtResource("1_qftlw")
+
+[connection signal="close_requested" from="." to="." method="_on_close_requested"]
+[connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
